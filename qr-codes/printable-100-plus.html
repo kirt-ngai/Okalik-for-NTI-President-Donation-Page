@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Okalik Donation QR Codes - $100+</title>
+<style>
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    padding: 32px;
+    font-family: Arial, Helvetica, sans-serif;
+    color: #1f3a5f;
+    background: #ffffff;
+  }
+  h1 {
+    margin: 0 0 6px;
+    font-size: 28px;
+    text-align: center;
+  }
+  p {
+    margin: 0 0 24px;
+    color: #444444;
+    text-align: center;
+  }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px;
+    max-width: 900px;
+    margin: 0 auto;
+  }
+  .qr {
+    border: 1px solid #d8d1c3;
+    border-radius: 8px;
+    padding: 18px;
+    text-align: center;
+    break-inside: avoid;
+  }
+  .qr img {
+    display: block;
+    width: min(100%, 260px);
+    height: auto;
+    margin: 0 auto 12px;
+  }
+  .amount {
+    font-size: 28px;
+    font-weight: 800;
+    margin-bottom: 6px;
+  }
+  .url {
+    color: #555555;
+    font-size: 11px;
+    overflow-wrap: anywhere;
+  }
+  @media print {
+    body { padding: 20px; }
+    .grid { gap: 16px; }
+    .qr { padding: 12px; }
+  }
+</style>
+</head>
+<body>
+  <h1>Okalik Eegeesiak Donation QR Codes</h1>
+  <p>Donation amounts $100 and higher</p>
+  <main class="grid">
+    <section class="qr">
+      <img src="qr_100.png" alt="$100 donation QR code">
+      <div class="amount">$100</div>
+      <div class="url">https://kirt-ngai.github.io/Okalik-for-NTI-President-Donation-Page/?amount=100</div>
+    </section>
+    <section class="qr">
+      <img src="qr_250.png" alt="$250 donation QR code">
+      <div class="amount">$250</div>
+      <div class="url">https://kirt-ngai.github.io/Okalik-for-NTI-President-Donation-Page/?amount=250</div>
+    </section>
+    <section class="qr">
+      <img src="qr_500.png" alt="$500 donation QR code">
+      <div class="amount">$500</div>
+      <div class="url">https://kirt-ngai.github.io/Okalik-for-NTI-President-Donation-Page/?amount=500</div>
+    </section>
+    <section class="qr">
+      <img src="qr_1000.png" alt="$1,000 donation QR code">
+      <div class="amount">$1,000</div>
+      <div class="url">https://kirt-ngai.github.io/Okalik-for-NTI-President-Donation-Page/?amount=1000</div>
+    </section>
+    <section class="qr">
+      <img src="qr_2000.png" alt="$2,000 donation QR code">
+      <div class="amount">$2,000</div>
+      <div class="url">https://kirt-ngai.github.io/Okalik-for-NTI-President-Donation-Page/?amount=2000</div>
+    </section>
+  </main>
+</body>
+</html>
