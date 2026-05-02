@@ -64,9 +64,9 @@ If this value is left as the placeholder, the page still works for Interac e-Tra
 
 Open the URL on your phone:
 
-- `https://kirt-ngai.github.io/Okalik-for-NTI-President-Donation-Page/` -> shows $50 by default
+- `https://kirt-ngai.github.io/Okalik-for-NTI-President-Donation-Page/` -> shows $100 by default
 - `https://kirt-ngai.github.io/Okalik-for-NTI-President-Donation-Page/?amount=250` -> shows $250 with donor form
-- Tap copy buttons, send a small test Interac if appropriate, fill the form for $100+, and check the Google Sheet
+- Tap copy buttons, send a test Interac of $100 or more if appropriate, fill the form, and check the Google Sheet
 
 ## Step 5: Regenerate QR codes for YOUR URL
 
@@ -75,9 +75,6 @@ The QR codes in `qr-codes/` have been regenerated for:
 
 Or generate them yourself with any free QR generator (like qr-code-generator.com) — make one for each:
 - `https://YOUR-URL/` (master, no amount)
-- `https://YOUR-URL/?amount=5`
-- `https://YOUR-URL/?amount=20`
-- `https://YOUR-URL/?amount=50`
 - `https://YOUR-URL/?amount=100`
 - `https://YOUR-URL/?amount=250`
 - `https://YOUR-URL/?amount=500`
@@ -91,14 +88,14 @@ Or generate them yourself with any free QR generator (like qr-code-generator.com
 1. Supporter scans QR code on the printed letter → page opens with amount preset
 2. Page shows the selected amount, campaign e-Transfer email, and security answer if required
 3. They tap Copy, switch to their bank app or online banking, paste, and send the Interac e-Transfer
-4. If $100+, they fill name and mailing address on the page -> goes to your Google Sheet, or opens an email fallback if the webhook is not connected
+4. They fill name and mailing address on the page -> goes to your Google Sheet, or opens an email fallback if the webhook is not connected
 5. e-Transfer hits the campaign account (auto-deposit means no security answer needed)
 6. You reconcile: match Google Sheet entries to bank entries, file with NTI
 
 ## What's still manual
 
 - **Matching Sheet entries to bank deposits** — donors might fill the form before or after sending. Reconcile weekly.
-- **Anonymous donors under $100** — they bypass the form entirely, you just see e-Transfers in the bank.
+- **Minimum online contribution** — the page accepts $100 or more only.
 - **$2,000 cap tracking** — sort the Sheet by name, watch for repeat donors approaching the cap.
 
 ## Domain swap later

@@ -383,10 +383,8 @@
 
   <section class="amount-card" aria-labelledby="amountLabel">
     <div class="amount-label" id="amountLabel">Donation Amount</div>
-    <div class="amount-value" id="amountDisplay">$50</div>
+    <div class="amount-value" id="amountDisplay">$100</div>
     <div class="quick-amounts" id="quickAmounts" aria-label="Choose donation amount">
-      <button class="amount-btn" type="button" data-amount="20">$20</button>
-      <button class="amount-btn" type="button" data-amount="50">$50</button>
       <button class="amount-btn" type="button" data-amount="100">$100</button>
       <button class="amount-btn" type="button" data-amount="250">$250</button>
       <button class="amount-btn" type="button" data-amount="500">$500</button>
@@ -410,9 +408,9 @@
   <section class="step">
     <div class="step-head"><span class="step-num">2</span><span>Send the transfer from your bank</span></div>
     <div class="step-body">
-      Send <strong id="amountInline">$50</strong> CAD to the campaign email above.
+      Send <strong id="amountInline">$100</strong> CAD to the campaign email above.
       <div class="copy-row">
-        <div class="copy-val" id="amountVal">50.00</div>
+        <div class="copy-val" id="amountVal">100.00</div>
         <button class="copy-btn" type="button" id="copyAmount">Copy amount</button>
       </div>
       <p class="hint">If your bank asks for a security answer, use this answer:</p>
@@ -481,8 +479,8 @@
   <section class="rules">
     <h2>Contribution Rules</h2>
     <ul>
-      <li>Donations under $100 may be anonymous.</li>
-      <li>Donations of $100 or more require donor name and mailing address.</li>
+      <li>Minimum online donation: <strong>$100</strong>.</li>
+      <li>All accepted online donations require donor name and mailing address.</li>
       <li>Maximum contribution: <strong>$2,000 per contributor</strong>.</li>
       <li>The campaign must reconcile donor records with bank deposits.</li>
     </ul>
@@ -502,11 +500,11 @@ const MAX_DONATION = 2000;
 
 const params = new URLSearchParams(window.location.search);
 const amountButtons = Array.from(document.querySelectorAll('.amount-btn'));
-let amount = normalizeAmount(params.get('amount'), true) || 50;
+let amount = normalizeAmount(params.get('amount'), true) || 100;
 
 function normalizeAmount(value, capAtMaximum = false) {
   const parsed = Number.parseFloat(value);
-  if (!Number.isFinite(parsed) || parsed <= 0) return null;
+  if (!Number.isFinite(parsed) || parsed < 100) return null;
   const rounded = Math.round(parsed * 100) / 100;
   return capAtMaximum ? Math.min(rounded, MAX_DONATION) : rounded;
 }
@@ -520,7 +518,7 @@ function formatCurrency(value) {
 }
 
 function updateAmount(nextAmount) {
-  amount = normalizeAmount(nextAmount, true) || 50;
+  amount = normalizeAmount(nextAmount, true) || 100;
   const display = formatCurrency(amount);
   document.getElementById('amountDisplay').textContent = display;
   document.getElementById('amountInline').textContent = display;
@@ -585,7 +583,7 @@ function setupCopy(btnId, valId) {
 amountButtons.forEach((button) => {
   button.addEventListener('click', () => {
     if (button.dataset.custom === 'true') {
-      const entered = window.prompt('Enter donation amount in CAD, maximum $2,000:', String(amount));
+      const entered = window.prompt('Enter donation amount in CAD, minimum $100 and maximum $2,000:', String(amount));
       const customAmount = normalizeAmount(entered);
       if (customAmount) updateAmount(customAmount);
       return;
