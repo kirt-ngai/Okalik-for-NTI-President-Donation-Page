@@ -52,25 +52,26 @@ If this value is left as the placeholder, the page still works for Interac e-Tra
 
 ## Step 3: Deploy to GitHub Pages (10 min)
 
-1. Create a public GitHub repository named `Okalik-for-NTI-President-Donation-Page`
+1. GitHub repository: `https://github.com/kirt-ngai/Okalik-for-NTI-President-Donation-Page`
 2. Push this project to the `main` branch
 3. Click **Settings** -> **Pages**
 4. Under "Build and deployment", choose **Deploy from a branch**
 5. Under "Branch", select `main` and `/ (root)`, then click **Save**
 6. Wait 1-2 minutes, your URL appears at the top:
-   `https://YOUR-USERNAME.github.io/Okalik-for-NTI-President-Donation-Page/`
+   `https://kirt-ngai.github.io/Okalik-for-NTI-President-Donation-Page/`
 
 ## Step 4: Test it
 
 Open the URL on your phone:
 
-- `https://YOUR-USERNAME.github.io/Okalik-for-NTI-President-Donation-Page/` -> shows $50 by default
-- `https://YOUR-USERNAME.github.io/Okalik-for-NTI-President-Donation-Page/?amount=250` -> shows $250 with donor form
+- `https://kirt-ngai.github.io/Okalik-for-NTI-President-Donation-Page/` -> shows $50 by default
+- `https://kirt-ngai.github.io/Okalik-for-NTI-President-Donation-Page/?amount=250` -> shows $250 with donor form
 - Tap copy buttons, send a small test Interac if appropriate, fill the form for $100+, and check the Google Sheet
 
 ## Step 5: Regenerate QR codes for YOUR URL
 
-The QR codes must point to your final GitHub Pages URL. Regenerate them after the repository is published.
+The QR codes in `qr-codes/` have been regenerated for:
+`https://kirt-ngai.github.io/Okalik-for-NTI-President-Donation-Page/`
 
 Or generate them yourself with any free QR generator (like qr-code-generator.com) — make one for each:
 - `https://YOUR-URL/` (master, no amount)
