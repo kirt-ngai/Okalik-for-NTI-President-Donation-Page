@@ -4,7 +4,7 @@
 // 1. Open https://sheets.google.com and create a new sheet
 //    named "Eegeesiak Donations"
 // 2. Add this header row in row 1:
-//    Timestamp | Name | Address | Email | Amount | User Agent
+//    Timestamp | Name | Address | Email | Phone | Amount | Payment Method | Confirmation Code | Page URL | User Agent
 // 3. Click Extensions → Apps Script
 // 4. Delete the default code, paste THIS file
 // 5. Save (disk icon), name the project "Donation Logger"
@@ -27,7 +27,11 @@ function doPost(e) {
       data.name || '',
       data.address || '',
       data.email || '',
+      data.phone || '',
       data.amount || '',
+      data.paymentMethod || '',
+      data.confirmationCode || '',
+      data.pageUrl || '',
       data.userAgent || ''
     ]);
     return ContentService

@@ -1,13 +1,12 @@
-# Eegeesiak Donation Page — Setup Guide
+# Okalik Eegeesiak Donation Page — Setup Guide
 
-You have 4 files plus QR codes. Here's the order of operations to get this live.
+Use this guide to publish the donation page and connect donor records.
 
 ## Files
 
-- `index.html` — the donation page
-- `donation-logger.gs` — Google Apps Script for logging $100+ donor info
-- `Eegeesiak_Donation_Letter.docx` — the printed letter with QR codes
-- `qr-codes/` — folder with all 9 QR code PNGs (master + 8 amounts)
+- `index.html` - the donation page
+- `donation-logger.gs` - Google Apps Script for logging donor info for contributions of $100+
+- `qr-codes/` - QR code PNGs for the page and preset donation amounts
 
 ---
 
@@ -17,9 +16,9 @@ You have 4 files plus QR codes. Here's the order of operations to get this live.
 2. Rename it "Eegeesiak Donations"
 3. In row 1, type these column headers:
 
-   | A | B | C | D | E | F |
-   |---|---|---|---|---|---|
-   | Timestamp | Name | Address | Email | Amount | User Agent |
+   | A | B | C | D | E | F | G | H | I | J |
+   |---|---|---|---|---|---|---|---|---|---|
+   | Timestamp | Name | Address | Email | Phone | Amount | Payment Method | Confirmation Code | Page URL | User Agent |
 
 4. Click **Extensions** → **Apps Script**
 5. Delete the placeholder code, paste in everything from `donation-logger.gs`
@@ -49,30 +48,29 @@ const SHEET_WEBHOOK = "https://script.google.com/macros/s/AKfy.../exec";
 
 Save the file.
 
+If this value is left as the placeholder, the page still works for Interac e-Transfer instructions, but the donor form opens an email draft instead of logging directly to the Google Sheet.
+
 ## Step 3: Deploy to GitHub Pages (10 min)
 
-1. Go to https://github.com and create a free account if needed
-2. Click **New repository**, name it `donate` (or anything you want)
-3. Make it **Public**, check "Add a README"
-4. Click **Create repository**
-5. In the repo, click **Add file** → **Upload files**, drag in `index.html`
-6. Commit
-7. Click **Settings** → **Pages** (left sidebar)
-8. Under "Branch", select `main` and `/ (root)`, click Save
-9. Wait 1-2 minutes, your URL appears at the top:
-   `https://YOUR-USERNAME.github.io/donate/`
+1. Create a public GitHub repository named `Okalik-for-NTI-President-Donation-Page`
+2. Push this project to the `main` branch
+3. Click **Settings** -> **Pages**
+4. Under "Build and deployment", choose **Deploy from a branch**
+5. Under "Branch", select `main` and `/ (root)`, then click **Save**
+6. Wait 1-2 minutes, your URL appears at the top:
+   `https://YOUR-USERNAME.github.io/Okalik-for-NTI-President-Donation-Page/`
 
 ## Step 4: Test it
 
 Open the URL on your phone:
 
-- `https://YOUR-USERNAME.github.io/donate/` → shows $50 by default
-- `https://YOUR-USERNAME.github.io/donate/?amount=250` → shows $250 with donor form
-- Tap "Copy" buttons, fill the form for $100+, check the Google Sheet
+- `https://YOUR-USERNAME.github.io/Okalik-for-NTI-President-Donation-Page/` -> shows $50 by default
+- `https://YOUR-USERNAME.github.io/Okalik-for-NTI-President-Donation-Page/?amount=250` -> shows $250 with donor form
+- Tap copy buttons, send a small test Interac if appropriate, fill the form for $100+, and check the Google Sheet
 
 ## Step 5: Regenerate QR codes for YOUR URL
 
-The QR codes I generated point to `https://eegeesiak-campaign.github.io/donate/` as a placeholder. Once you have your real URL, send me a message with it and I'll regenerate all 9 QR codes and rebuild the letter.
+The QR codes must point to your final GitHub Pages URL. Regenerate them after the repository is published.
 
 Or generate them yourself with any free QR generator (like qr-code-generator.com) — make one for each:
 - `https://YOUR-URL/` (master, no amount)
@@ -90,9 +88,9 @@ Or generate them yourself with any free QR generator (like qr-code-generator.com
 ## How a donation actually flows
 
 1. Supporter scans QR code on the printed letter → page opens with amount preset
-2. Page shows: "$250 — copy this email — open your bank — send"
-3. They tap Copy, switch to RBC/CIBC/whatever, paste, send Interac
-4. If $100+, they fill name + address on the page → goes to your Google Sheet
+2. Page shows the selected amount, campaign e-Transfer email, and security answer if required
+3. They tap Copy, switch to their bank app or online banking, paste, and send the Interac e-Transfer
+4. If $100+, they fill name and mailing address on the page -> goes to your Google Sheet, or opens an email fallback if the webhook is not connected
 5. e-Transfer hits the campaign account (auto-deposit means no security answer needed)
 6. You reconcile: match Google Sheet entries to bank entries, file with NTI
 
