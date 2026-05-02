@@ -318,6 +318,62 @@
     font-size: 14px;
   }
 
+  .qr-section {
+    background: var(--paper);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 16px;
+    margin-bottom: 14px;
+  }
+
+  .qr-section h2 {
+    color: var(--navy);
+    font-size: 18px;
+    margin: 0 0 7px;
+  }
+
+  .qr-section p {
+    color: var(--muted);
+    font-size: 14px;
+    margin: 0 0 14px;
+  }
+
+  .qr-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  .qr-link {
+    align-items: center;
+    background: #ffffff;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    color: var(--navy);
+    display: grid;
+    gap: 8px;
+    justify-items: center;
+    padding: 12px;
+    text-align: center;
+    text-decoration: none;
+  }
+
+  .qr-link img {
+    display: block;
+    height: auto;
+    width: min(100%, 132px);
+  }
+
+  .qr-amount {
+    color: var(--navy);
+    font-size: 18px;
+    font-weight: 850;
+  }
+
+  .print-link {
+    margin-top: 12px;
+  }
+
   .rules ul {
     list-style: none;
     margin: 8px 0 0;
@@ -361,6 +417,7 @@
   @media (max-width: 420px) {
     .wrap { padding-left: 14px; padding-right: 14px; }
     .quick-amounts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .qr-grid { grid-template-columns: 1fr; }
     .copy-row { grid-template-columns: 1fr; }
     .copy-btn { width: 100%; }
   }
@@ -484,6 +541,36 @@
       <li>Maximum contribution: <strong>$2,000 per contributor</strong>.</li>
       <li>The campaign must reconcile donor records with bank deposits.</li>
     </ul>
+  </section>
+
+  <section class="qr-section" aria-labelledby="qrTitle">
+    <h2 id="qrTitle">Donation QR Codes</h2>
+    <p>Scan or share a preset donation amount.</p>
+    <div class="qr-grid">
+      <a class="qr-link" href="?amount=100">
+        <img src="qr-codes/qr_100.png" alt="$100 donation QR code">
+        <span class="qr-amount">$100</span>
+      </a>
+      <a class="qr-link" href="?amount=250">
+        <img src="qr-codes/qr_250.png" alt="$250 donation QR code">
+        <span class="qr-amount">$250</span>
+      </a>
+      <a class="qr-link" href="?amount=500">
+        <img src="qr-codes/qr_500.png" alt="$500 donation QR code">
+        <span class="qr-amount">$500</span>
+      </a>
+      <a class="qr-link" href="?amount=1000">
+        <img src="qr-codes/qr_1000.png" alt="$1,000 donation QR code">
+        <span class="qr-amount">$1,000</span>
+      </a>
+      <a class="qr-link" href="?amount=2000">
+        <img src="qr-codes/qr_2000.png" alt="$2,000 donation QR code">
+        <span class="qr-amount">$2,000</span>
+      </a>
+    </div>
+    <div class="action-row print-link">
+      <a class="secondary-btn" href="qr-codes/printable-100-plus.html">Open printable QR sheet</a>
+    </div>
   </section>
 
   <footer>
