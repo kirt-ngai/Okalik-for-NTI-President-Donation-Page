@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Donate to Eegeesiak for NTI President</title>
+<style>
+  :root {
+    --navy: #1F3A5F;
+    --gold: #C9A227;
+    --light: #F5F1E8;
+    --grey: #555555;
+    --border: #E5E0D5;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background: #FAFAF7;
+    color: #222;
+    line-height: 1.5;
+    -webkit-text-size-adjust: 100%;
+  }
+  .wrap { max-width: 520px; margin: 0 auto; padding: 24px 20px 60px; }
+  header { text-align: center; padding: 16px 0 24px; border-bottom: 3px solid var(--gold); margin-bottom: 28px; }
+  .name { font-size: 32px; font-weight: 800; color: var(--navy); letter-spacing: 1px; }
+  .syll { font-size: 22px; color: var(--navy); margin-top: 4px; }
+  .role { font-size: 15px; color: var(--gold); font-style: italic; margin-top: 6px; }
+
+  h1 { font-size: 22px; color: var(--navy); margin-bottom: 6px; text-align: center; }
+  .lede { color: var(--grey); font-size: 14px; text-align: center; margin-bottom: 22px; }
+
+  .amount-card {
+    background: var(--light);
+    border: 2px solid var(--gold);
+    border-radius: 12px;
+    padding: 20px;
+    text-align: center;
+    margin-bottom: 20px;
+  }
+  .amount-label { font-size: 13px; color: var(--grey); text-transform: uppercase; letter-spacing: 1px; }
+  .amount-value { font-size: 44px; font-weight: 800; color: var(--navy); margin-top: 4px; }
+  .amount-edit { margin-top: 10px; }
+  .amount-edit a { color: var(--navy); font-size: 13px; text-decoration: underline; cursor: pointer; }
+
+  .step { background: white; border: 1px solid var(--border); border-radius: 10px; padding: 16px 18px; margin-bottom: 14px; }
+  .step-num { display: inline-block; width: 26px; height: 26px; line-height: 26px; text-align: center; background: var(--gold); color: white; border-radius: 50%; font-weight: 700; margin-right: 10px; font-size: 14px; vertical-align: middle; }
+  .step-title { font-weight: 700; color: var(--navy); font-size: 16px; vertical-align: middle; }
+  .step-body { margin-top: 10px; font-size: 14px; color: #333; }
+
+  .copy-row { display: flex; align-items: stretch; margin-top: 8px; gap: 8px; }
+  .copy-val {
+    flex: 1; background: #F0EBDF; padding: 12px 14px; border-radius: 8px;
+    font-family: "SF Mono", Monaco, monospace; font-size: 14px; color: var(--navy);
+    word-break: break-all; user-select: all; min-width: 0;
+  }
+  .copy-btn {
+    background: var(--navy); color: white; border: none; padding: 12px 16px;
+    border-radius: 8px; font-weight: 600; font-size: 13px; cursor: pointer;
+    white-space: nowrap;
+  }
+  .copy-btn:active { background: #163050; }
+  .copy-btn.copied { background: #2E8540; }
+
+  .donor-form { background: white; border: 2px solid var(--navy); border-radius: 10px; padding: 18px; margin: 20px 0; display: none; }
+  .donor-form.show { display: block; }
+  .donor-form h3 { color: var(--navy); font-size: 16px; margin-bottom: 6px; }
+  .donor-form .req { color: #B00020; font-size: 13px; margin-bottom: 14px; }
+  .donor-form label { display: block; font-size: 13px; font-weight: 600; color: #333; margin: 10px 0 4px; }
+  .donor-form input, .donor-form textarea {
+    width: 100%; padding: 10px 12px; border: 1px solid #CCC; border-radius: 6px;
+    font-size: 16px; font-family: inherit;
+  }
+  .donor-form input:focus, .donor-form textarea:focus { outline: none; border-color: var(--navy); }
+  .submit-btn {
+    width: 100%; background: var(--gold); color: white; border: none; padding: 14px;
+    border-radius: 8px; font-weight: 700; font-size: 16px; cursor: pointer; margin-top: 16px;
+  }
+  .submit-btn:disabled { opacity: 0.5; cursor: not-allowed; }
+  .form-status { text-align: center; font-size: 14px; margin-top: 10px; min-height: 18px; }
+  .form-status.success { color: #2E8540; font-weight: 600; }
+  .form-status.error { color: #B00020; }
+
+  .rules { background: var(--light); border-top: 4px solid var(--gold); border-radius: 8px; padding: 16px 18px; margin-top: 28px; font-size: 13px; }
+  .rules h4 { color: var(--navy); font-size: 14px; margin-bottom: 8px; }
+  .rules ul { list-style: none; }
+  .rules li { padding: 3px 0; color: #333; }
+  .rules li::before { content: "•"; color: var(--gold); font-weight: 700; margin-right: 8px; }
+
+  footer { text-align: center; margin-top: 32px; padding-top: 20px; border-top: 1px solid var(--border); }
+  .signoff { font-style: italic; font-weight: 700; color: var(--navy); font-size: 18px; }
+  .signoff-sub { font-size: 13px; color: var(--grey); margin-top: 4px; }
+
+  /* Custom amount modal */
+  .modal-bg { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.5); align-items: center; justify-content: center; padding: 20px; z-index: 100; }
+  .modal-bg.show { display: flex; }
+  .modal { background: white; border-radius: 12px; padding: 24px; max-width: 360px; width: 100%; }
+  .modal h3 { color: var(--navy); margin-bottom: 12px; }
+  .modal input { width: 100%; padding: 12px; border: 2px solid var(--navy); border-radius: 8px; font-size: 18px; margin-bottom: 16px; }
+  .modal-actions { display: flex; gap: 10px; }
+  .modal-actions button { flex: 1; padding: 12px; border-radius: 8px; border: none; font-weight: 600; cursor: pointer; font-size: 14px; }
+  .modal-cancel { background: #EEE; color: #333; }
+  .modal-ok { background: var(--navy); color: white; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="name">EEGEESIAK</div>
+    <div class="syll">ᐃᔨᑦᓯᐊᖅ</div>
+    <div class="role">for NTI President</div>
+  </header>
+
+  <h1>Donate by Interac e-Transfer</h1>
+  <p class="lede">Three quick steps. Your donation supports the campaign directly.</p>
+
+  <div class="amount-card">
+    <div class="amount-label">Your Donation</div>
+    <div class="amount-value" id="amountDisplay">$50</div>
+    <div class="amount-edit"><a id="changeAmount">Change amount</a></div>
+  </div>
+
+  <div class="step">
+    <div><span class="step-num">1</span><span class="step-title">Copy the campaign email</span></div>
+    <div class="step-body">
+      <div class="copy-row">
+        <div class="copy-val" id="emailVal">buscemi.franco@gmail.com</div>
+        <button class="copy-btn" id="copyEmail">Copy</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="step">
+    <div><span class="step-num">2</span><span class="step-title">Open your banking app</span></div>
+    <div class="step-body">
+      Send an Interac e-Transfer for <strong id="amountInline">$50</strong> to the email you just copied.
+      <br><br>
+      If your bank asks for a security answer, use:
+      <div class="copy-row">
+        <div class="copy-val" id="secVal">Iqa2026</div>
+        <button class="copy-btn" id="copySec">Copy</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="step">
+    <div><span class="step-num">3</span><span class="step-title">Send the transfer</span></div>
+    <div class="step-body" id="step3body">
+      Once sent, the campaign receives it instantly. Qujannamiik!
+    </div>
+  </div>
+
+  <div class="donor-form" id="donorForm">
+    <h3>Donor Information Required</h3>
+    <p class="req">Donations of $100 or more must include the donor's full name and address per NTI election rules.</p>
+    <label for="donorName">Full Name *</label>
+    <input type="text" id="donorName" required>
+    <label for="donorAddress">Mailing Address *</label>
+    <textarea id="donorAddress" rows="3" required></textarea>
+    <label for="donorEmail">Your Email (for receipt)</label>
+    <input type="email" id="donorEmail">
+    <label for="donorAmount">Amount Sent (CAD) *</label>
+    <input type="number" id="donorAmount" min="100" max="2000" step="any" required>
+    <button class="submit-btn" id="submitForm">Submit Donor Info</button>
+    <div class="form-status" id="formStatus"></div>
+  </div>
+
+  <div class="rules">
+    <h4>NTI Election Contribution Rules</h4>
+    <ul>
+      <li>Donations under $100 may be anonymous</li>
+      <li>Donations of $100+ require donor name and address</li>
+      <li>Maximum contribution: <strong>$2,000 per contributor</strong></li>
+      <li>All contributions are recorded per NTI rules</li>
+    </ul>
+  </div>
+
+  <footer>
+    <div class="signoff">QANUQTUUQATIGIITTA!</div>
+    <div class="signoff-sub">Let's do this together.</div>
+  </footer>
+</div>
+
+<div class="modal-bg" id="modalBg">
+  <div class="modal">
+    <h3>Enter custom amount</h3>
+    <input type="number" id="customAmt" placeholder="Amount in CAD" min="1" max="2000" step="any">
+    <div class="modal-actions">
+      <button class="modal-cancel" id="modalCancel">Cancel</button>
+      <button class="modal-ok" id="modalOk">Set</button>
+    </div>
+  </div>
+</div>
+
+<script>
+// ============ CONFIG ============
+const CAMPAIGN_EMAIL = "buscemi.franco@gmail.com";
+const SECURITY_ANSWER = "Iqa2026";
+// PASTE YOUR GOOGLE APPS SCRIPT WEB APP URL HERE (see setup notes)
+const SHEET_WEBHOOK = "PASTE_GOOGLE_APPS_SCRIPT_URL_HERE";
+// ================================
+
+const params = new URLSearchParams(window.location.search);
+let amount = parseFloat(params.get('amount')) || 50;
+
+function updateAmount(amt) {
+  amount = amt;
+  document.getElementById('amountDisplay').textContent = '$' + amt.toLocaleString();
+  document.getElementById('amountInline').textContent = '$' + amt.toLocaleString();
+  document.getElementById('donorAmount').value = amt;
+  document.getElementById('donorForm').classList.toggle('show', amt >= 100);
+}
+
+updateAmount(amount);
+
+// Copy buttons
+function setupCopy(btnId, valId) {
+  const btn = document.getElementById(btnId);
+  const val = document.getElementById(valId);
+  btn.addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText(val.textContent);
+      const orig = btn.textContent;
+      btn.textContent = 'Copied!';
+      btn.classList.add('copied');
+      setTimeout(() => { btn.textContent = orig; btn.classList.remove('copied'); }, 1800);
+    } catch(e) {
+      // fallback
+      const range = document.createRange();
+      range.selectNode(val);
+      window.getSelection().removeAllRanges();
+      window.getSelection().addRange(range);
+    }
+  });
+}
+setupCopy('copyEmail', 'emailVal');
+setupCopy('copySec', 'secVal');
+
+// Custom amount modal
+const modalBg = document.getElementById('modalBg');
+document.getElementById('changeAmount').addEventListener('click', () => {
+  document.getElementById('customAmt').value = amount;
+  modalBg.classList.add('show');
+});
+document.getElementById('modalCancel').addEventListener('click', () => modalBg.classList.remove('show'));
+document.getElementById('modalOk').addEventListener('click', () => {
+  const v = parseFloat(document.getElementById('customAmt').value);
+  if (v && v > 0 && v <= 2000) {
+    updateAmount(v);
+    modalBg.classList.remove('show');
+  } else {
+    alert('Please enter an amount between $1 and $2000');
+  }
+});
+
+// Donor form submission
+document.getElementById('submitForm').addEventListener('click', async () => {
+  const name = document.getElementById('donorName').value.trim();
+  const address = document.getElementById('donorAddress').value.trim();
+  const email = document.getElementById('donorEmail').value.trim();
+  const amt = parseFloat(document.getElementById('donorAmount').value);
+  const status = document.getElementById('formStatus');
+  const btn = document.getElementById('submitForm');
+
+  if (!name || !address || !amt) {
+    status.textContent = 'Please fill name, address, and amount.';
+    status.className = 'form-status error';
+    return;
+  }
+  if (amt < 100) {
+    status.textContent = 'Amount must be at least $100 to require this form.';
+    status.className = 'form-status error';
+    return;
+  }
+
+  btn.disabled = true;
+  status.textContent = 'Submitting...';
+  status.className = 'form-status';
+
+  const payload = {
+    timestamp: new Date().toISOString(),
+    name, address, email,
+    amount: amt,
+    userAgent: navigator.userAgent
+  };
+
+  if (SHEET_WEBHOOK === "PASTE_GOOGLE_APPS_SCRIPT_URL_HERE") {
+    status.textContent = 'Form not yet connected. Please email ' + CAMPAIGN_EMAIL + ' with your details.';
+    status.className = 'form-status error';
+    btn.disabled = false;
+    return;
+  }
+
+  try {
+    await fetch(SHEET_WEBHOOK, {
+      method: 'POST',
+      mode: 'no-cors',
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify(payload)
+    });
+    status.textContent = 'Thank you! Your information has been recorded. Qujannamiik.';
+    status.className = 'form-status success';
+    btn.textContent = 'Submitted';
+  } catch(e) {
+    status.textContent = 'Submission failed. Please email ' + CAMPAIGN_EMAIL + ' with your details.';
+    status.className = 'form-status error';
+    btn.disabled = false;
+  }
+});
+</script>
+</body>
+</html>
